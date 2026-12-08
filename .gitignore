@@ -1,0 +1,23 @@
+# Secrets - NEVER commit the real environment file
+.env
+
+# Build output
+build/
+cmake-build-*/
+out/
+*.o
+*.a
+*.so
+
+# Logs
+logs/
+*.log
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Submission archives
+*.zip

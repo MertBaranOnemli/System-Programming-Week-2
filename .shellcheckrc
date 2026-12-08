@@ -1,0 +1,4 @@
+# Let shellcheck follow `source` statements (same as `shellcheck -x`)
+# and resolve them relative to the directory of the script being checked.
+external-sources=true
+source-path=SCRIPTDIR

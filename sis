@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# sis - convenience wrapper: run a command inside the running app container.
+#
+#   ./sis ping
+#   ./sis list
+#   ./sis add --id 1001 --name Ali --surname Yilmaz --dept CSE --email ali@school.edu
+#
+# Requires ./scripts/start.sh to have been run first.
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+APP_CONTAINER="sis-app"
+if [[ -f "${ROOT_DIR}/.env" ]]; then
+    # Only read APP_CONTAINER; do not import the whole file.
+    name="$(grep -E '^APP_CONTAINER=' "${ROOT_DIR}/.env" | tail -n 1 | cut -d= -f2- || true)"
+    APP_CONTAINER="${name:-$APP_CONTAINER}"
+fi
+
+if [[ "$(docker container inspect -f '{{.State.Running}}' "$APP_CONTAINER" 2>/dev/null)" != "true" ]]; then
+    echo "sis: container '${APP_CONTAINER}' is not running - start it with ./scripts/start.sh" >&2
+    exit 1
+fi
+
+# Allocate a TTY only when we are attached to a terminal (keeps piping working)
+flags=(-i)
+if [[ -t 0 && -t 1 ]]; then
+    flags=(-it)
+fi
+
+exec docker exec "${flags[@]}" "$APP_CONTAINER" sis "$@"

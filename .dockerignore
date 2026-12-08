@@ -1,0 +1,11 @@
+# Keep the build context small and never send secrets to the Docker daemon
+.git
+.github
+.env
+build/
+cmake-build-*/
+docs/
+scripts/
+sql/
+*.md
+*.zip
